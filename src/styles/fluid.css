@@ -1,0 +1,183 @@
+/* Mandalay: open editorial compositions, shared by every page and both languages. */
+.mod { border-top: 0; }
+.ref-module, .art-module { padding-block: clamp(56px, 5.8vw, 112px); background: transparent; }
+.art-module.section--light { background: #050505; }
+.mod__head { row-gap: 18px; }
+.mod__title { text-wrap: balance; }
+.mod__lede { line-height: 1.55; }
+.ref-module .mod__lede { font-size: clamp(16px, 1.15vw, 20px); }
+.ref-registration { border: 0; background: none; }
+.ref-module .mod__n::after { width: 36px; background: var(--signal); opacity: .55; }
+.ref-record-photo { -webkit-mask-image: radial-gradient(ellipse at 50% 44%, #000 44%, transparent 74%); mask-image: radial-gradient(ellipse at 50% 44%, #000 44%, transparent 74%); }
+
+/* Images alternate sides and open out into the page instead of sitting inside frames. */
+.art-module--aside { align-items: center; column-gap: clamp(24px, 4vw, 76px); }
+.art-module--aside > .mod__head { padding-right: 0; margin-block: 0 40px; }
+.art-module--reverse > .mod__head { grid-column: 7 / -1; }
+.art-module--reverse > .module-art { grid-column: 1 / 7; }
+.module-art { border: 0; background: transparent; margin-bottom: clamp(32px, 4vw, 64px); }
+.module-art--aside { height: clamp(260px, 29vw, 500px); border-radius: 24px; }
+.module-art--ambient { opacity: .82; }
+.module-art__rule { display: none; }
+.module-art--panorama {
+  width: calc(100% + 2 * var(--pad));
+  margin-inline: calc(-1 * var(--pad));
+  height: clamp(280px, 34vw, 580px);
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 84%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 84%, transparent);
+}
+.art-module--panorama > .mod__head { margin-bottom: clamp(18px, 3vw, 44px); }
+.art-module--ambient > .mod__head { margin-bottom: 44px; }
+
+/* Services read as editorial entries; one rule replaces four walls around each item. */
+.mod .feat { border: 0; gap: 28px clamp(24px, 3.6vw, 64px); align-items: start; }
+.mod .feat__item:not(.ref-feature) {
+  border: 0; border-bottom: 1px solid var(--line);
+  background: transparent; padding: 22px 0 28px; min-height: 174px;
+  transition: border-color .35s, color .35s;
+}
+.mod .feat__item:not(.ref-feature):hover { background: transparent; border-color: var(--signal); }
+.mod .feat__item:not(.ref-feature) .feat__name { margin-top: 20px; }
+.mod .feat__text { max-width: 36ch; line-height: 1.55; }
+.art-module .feat__n::after { width: 18px; height: 1px; }
+.mod .feat__n { color: var(--fg3); }
+
+/* Photographic links retain their actions while losing the rigid grid of outlines. */
+.ref-module .ref-feature { border: 0; border-radius: 20px; background: transparent; }
+.ref-module .ref-feature:hover { background: transparent; }
+.ref-module .ref-feature-link, .ref-module .ref-profile-feature summary { padding: 24px; }
+.ref-module .ref-feature .feat__text { font-size: 14px; line-height: 1.45; }
+.ref-categories .ref-feature-link { min-height: clamp(190px, 15vw, 290px); }
+.ref-categories .feat, .ref-partners .pcats, .ref-projects .ctagrid { gap: 34px 24px; padding-bottom: 24px; }
+.ref-categories .feat > :nth-child(3n + 2),
+.ref-partners .pcats > :nth-child(3n + 2),
+.ref-projects .ctagrid > :nth-child(3n + 2) { translate: 0 24px; }
+.ref-artist-profile .feat { gap: 22px; }
+.ref-profile-feature .ref-feature-detail { background: #101010; padding-top: 12px; }
+.ref-venues .feat { gap: 24px; }
+.ref-venues .ref-feature:nth-child(even) { margin-top: 30px; }
+.ref-partners .pcat, .ref-projects .ctagrid__item { border: 0; border-radius: 20px; min-height: clamp(200px, 15vw, 280px); background: transparent; }
+.ref-partners .pcat:hover { box-shadow: none; }
+.ref-projects .ctagrid__item:hover { box-shadow: none; }
+.ref-card-art { border-radius: inherit; }
+.ref-module .ref-card-arrow { width: 40px; height: 40px; border-color: #ffffff35; background: #08080880; }
+.ref-media .mtiles { gap: 22px; border: 0; }
+.ref-media .mtile a { border: 0; border-radius: 18px; overflow: hidden; min-height: 175px; }
+.ref-media .mtile a:hover { box-shadow: none; }
+.art-module .mtiles, .art-module .pcats, .mod .kit { border: 0; gap: 24px 32px; }
+.art-module .mtile a, .art-module .pcat, .mod .kit a { border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 22px 0; }
+.art-module .mtile a:hover { background: transparent; border-color: var(--signal); }
+.art-module .pcat { min-height: 200px; }
+.mod .kit a:hover { background: transparent; color: var(--signal); border-color: var(--signal); }
+
+/* Talent and event cards: free-standing photographs with captions underneath. */
+.mod .tcard, .mod .ecard { border: 0; background: transparent; }
+.mod .tcard:hover { border-color: transparent; }
+.mod .tcard__media, .mod .ecard__poster { border-radius: 20px; }
+.ref-module .tcard__body { border-top: 0; padding: 18px 4px; }
+.ref-module .tcard__meta { font-size: 10px; }
+.ref-module .tcard__soon { font-size: 9px; }
+.ref-module .tcard__actions .btn { border-radius: 999px; }
+.mod .ecard__body { padding: 22px 0 16px; }
+.mod .ecard__actions { padding: 0 0 20px; }
+.mod .tgrid:not(.carousel__track) { gap: 36px 24px; padding-bottom: 20px; }
+.mod .tgrid:not(.carousel__track) > :nth-child(even) { translate: 0 20px; }
+.ref-roster .mod__lede { border-left: 0; padding-left: 10px; }
+.ref-roster .carousel__track.tgrid { gap: 24px; grid-auto-columns: calc((100% - 72px) / 4); }
+
+/* Inputs keep clear boundaries; the surrounding filters are no longer nested boxes. */
+.ref-module .filters__q { border: 0; border-bottom: 1px solid var(--line2); background: #ffffff04; border-radius: 12px 12px 0 0; }
+.ref-module .ref-search-icon { border-right: 0; }
+.ref-module .filters__q button { border-left: 0; }
+.ref-module .filters__group { border: 0; border-bottom: 1px solid var(--line2); padding: 8px 0; }
+.ref-module .filters__groups { gap: 22px; }
+.ref-module .filters__group:focus-within { border-bottom-color: var(--signal); }
+.ref-module .filters__q:focus-within { border-bottom-color: var(--signal); }
+
+/* Product and package catalogues have breathing space, without wall-to-wall grid lines. */
+.mod .rent__grid { border: 0; gap: 24px 32px; }
+.mod .item { border: 0; border-bottom: 1px solid var(--line2); padding: 22px 0; background: transparent; }
+.mod .item:hover { background: transparent; border-color: var(--signal); }
+.pgrid { gap: 48px 24px; padding-bottom: 24px; align-items: start; }
+.mod .pcard { border: 0; border-radius: 24px; padding: clamp(24px, 2.5vw, 42px); }
+.mod .pcard:not(.pcard--featured) { background: transparent; border-bottom: 1px solid var(--line); border-radius: 0; min-height: 360px; padding: 22px 0 26px; }
+.mod .pcard:not(.pcard--featured) .pcard__name { margin-top: 24px; }
+.mod .pcard:not(.pcard--featured) .pcard__list { margin-bottom: 20px; }
+.mod .pcard:not(.pcard--featured) .btn { margin-top: auto; }
+.pgrid > :nth-child(3n + 2) { translate: 0 24px; }
+.mod .pcard__name { font-stretch: 105%; line-height: .96; }
+
+/* Editorial lists, workflow, FAQ and forms stay legible without decorative frames. */
+.mod .empty { border: 0; border-left: 2px solid var(--signal); background: transparent; padding: 12px 0 12px clamp(22px, 3vw, 44px); }
+.art-module .flow__step { border-right: 0; padding: 26px 24px 20px 0; }
+.mod .flow { border-top-color: var(--line2); }
+.mod .mapbox, .mod .showcase__screen, .mod .tour__map, .mod .prod__screen { border: 0; border-radius: 22px; }
+.mod .prod__screen::before, .mod .prod__screen::after { display: none; }
+.ref-international .split__list { border-left: 0; padding-left: 0; }
+.mod .faq__item { border: 0; border-bottom: 1px solid var(--line2); background: transparent; margin-bottom: 0; }
+.mod .faq__item:hover, .mod .faq__item[open] { box-shadow: none; border-color: var(--signal); }
+.mod .faq__item summary { padding: 22px 0; }
+.mod .faq__item p { padding: 0 0 24px; }
+.builder__summary, .wizard__review { border: 0; border-radius: 22px; background: #ffffff06; padding: 26px; }
+.depts { display: flex; flex-wrap: wrap; gap: 10px; }
+.dept__box { flex-direction: row; align-items: center; gap: 12px; min-height: 52px; border-radius: 999px; padding: 12px 18px; }
+.dept__name { margin-top: 0; font-size: 15px; }
+.dept__box > .mono { font-size: 10px; }
+.ref-intro .intro__points { gap: 24px; }
+.ref-intro .intro__points article { border-left: 0; padding-inline: 0; }
+.ref-intro .intro__points article:first-child { padding-left: 0; }
+.footer--reference .footer__cols > div { border-left: 0; padding-left: 0; }
+.footer--reference .footer__cols > div:last-child { border-left: 0; }
+
+@media (min-width: 901px) {
+  .art-module--aside > .mod__body { margin-top: 8px; }
+  .art-module--aside:not(.art-module--reverse) > .module-art { border-radius: 48px 8px 48px 8px; }
+  .art-module--reverse > .module-art { border-radius: 8px 48px 8px 48px; }
+  .art-module--panorama:nth-of-type(even) > .mod__head .mod__title,
+  .art-module--panorama:nth-of-type(even) > .mod__head .mod__lede { grid-column-start: 3; }
+}
+@media (max-width: 1100px) {
+  .ref-roster .carousel__track.tgrid { grid-auto-columns: calc((100% - 48px) / 3); }
+}
+@media (max-width: 900px) {
+  .ref-module, .art-module { padding-block: 48px; }
+  .art-module--aside > .mod__head, .art-module--reverse > .mod__head,
+  .art-module--reverse > .module-art { grid-column: 1 / -1; grid-row: auto; }
+  .art-module--aside > .mod__head, .art-module--ambient > .mod__head { margin-bottom: 28px; }
+  .module-art--aside, .module-art--ambient { height: clamp(220px, 52vw, 420px); min-height: 0; border-radius: 20px; }
+  .module-art--panorama { height: clamp(260px, 58vw, 440px); }
+  .ref-categories .feat > :nth-child(3n + 2), .ref-partners .pcats > :nth-child(3n + 2),
+  .ref-projects .ctagrid > :nth-child(3n + 2), .pgrid > :nth-child(3n + 2),
+  .mod .tgrid:not(.carousel__track) > :nth-child(even) { translate: none; }
+  .ref-venues .ref-feature:nth-child(even) { margin-top: 0; }
+  .ref-categories .feat, .ref-partners .pcats, .ref-projects .ctagrid, .pgrid { padding-bottom: 0; }
+  .mod .feat { gap: 24px; }
+  .ref-categories .ref-feature-link { min-height: 190px; }
+  .mod .tgrid:not(.carousel__track) { gap: 24px 18px; padding-bottom: 0; }
+  .ref-module .filters__groups { gap: 14px; }
+  .ref-roster .carousel__track.tgrid { grid-auto-columns: calc((100% - 24px) / 2); }
+}
+@media (max-width: 560px) {
+  .ref-module, .art-module { padding-block: 40px; }
+  .mod .feat__item:not(.ref-feature) { min-height: 0; padding: 18px 0 26px; }
+  .mod .feat__item:not(.ref-feature) .feat__name { margin-top: 8px; }
+  .module-art--aside, .module-art--ambient { height: 240px; margin-bottom: 28px; }
+  .module-art--panorama { height: 270px; margin-bottom: 28px; }
+  .ref-roster .carousel__track.tgrid { grid-auto-columns: 86%; }
+  .ref-module .ref-feature-link, .ref-module .ref-profile-feature summary { padding: 22px; }
+  .ref-module .ref-feature .feat__text { font-size: 14px; max-width: 78%; }
+  .ref-module .filters__groups { gap: 10px 16px; }
+  .mod .rent__grid { gap: 16px 22px; }
+  .mod .pcard--featured { border-radius: 20px; }
+  .dept__box { min-height: 48px; padding: 10px 14px; }
+  .builder__summary, .wizard__review { padding: 22px; }
+  .ref-intro .intro__points { gap: 24px 16px; }
+}
+@media (max-width: 700px) {
+  .art-module .flow { overflow: visible; }
+  .art-module .flow__step { padding: 0 0 26px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mod .feat__item, .mod .tcard, .mod .ecard, .mod .pcard,
+  .ref-card-art, .ref-card-arrow, .dept__box { transition-duration: .01ms; }
+}
