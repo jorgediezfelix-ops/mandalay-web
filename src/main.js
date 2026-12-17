@@ -25,14 +25,15 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const html = document.documentElement;
 const lang = html.lang.startsWith('en') ? 'en' : 'es';
-const reduced = device.reducedMotion;
+// Touch devices use the static, native-scroll presentation; desktop retains motion.
+const reduced = device.reducedMotion || device.touch;
 const isHome = !!document.querySelector('[data-hero]');
 const quick = reduced || !isHome || html.classList.contains('is-return');
 html.dataset.tier = device.tier;
 
 // Start the heavy downloads immediately, in parallel with fonts (the WebGL hero lives on home only).
 const dataP = import(`./data/${lang}.js`).then((m) => m.default);
-const heroModP = isHome && device.tier !== 'static' ? import('./hero/HeroDistortion.js') : null;
+const heroModP = isHome && !reduced && device.tier !== 'static' ? import('./hero/HeroDistortion.js') : null;
 const photosP = isHome ? Promise.allSettled(CONFIG.heroImages.map(loadPhoto)) : Promise.resolve([]);
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -264,7 +265,7 @@ async function boot() {
   let scenes = (await Promise.race([photosP, wait(6000).then(() => [])]))
     .filter((r) => r.status === 'fulfilled')
     .map((r, i) => ({ ...r.value, label: ['Main stage', 'Warehouse', 'Laser room'][i] ?? `Scene ${i + 1}` }));
-  if (isHome && !scenes.length && device.tier !== 'static') {
+  if (isHome && !reduced && !scenes.length && device.tier !== 'static') {
     // No photos available: paint the generative scenes as a fallback.
     const { SCENES, paintScene } = await import('./hero/scenes.js');
     const width = device.tier === 'full' ? 2048 : 1440;
@@ -301,7 +302,7 @@ async function boot() {
 function initSections(L) {
   initSound(L);
   initDivisions();
-  initEcosystem();
+  if (!device.touch) initEcosystem();
   initTours({ reduced });
   initProduction({ audio, reduced, L });
   initLeads({ L, goTo });
