@@ -39,7 +39,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const expoOut = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 // ── Smooth scroll ────────────────────────────────────────────
-const lenis = reduced ? null : new Lenis({ lerp: 0.085, smoothWheel: true });
+// Native scrolling on touch devices avoids competing scroll controllers in iOS Safari.
+const lenis = reduced || device.touch ? null : new Lenis({ lerp: 0.085, smoothWheel: true });
+if (device.touch) ScrollTrigger.config({ ignoreMobileResize: true });
 if (lenis) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -278,7 +280,14 @@ async function boot() {
   if (!quick) await wait(Math.max(0, 900 - (performance.now() - t0)) + 350);
   intro(loader);
 
-  new ResizeObserver(() => fitWords()).observe(document.body);
+  // Refit only when viewport width changes, not when content height changes.
+  let fittedWidth = html.clientWidth;
+  window.addEventListener('resize', () => {
+    const width = html.clientWidth;
+    if (width === fittedWidth) return;
+    fittedWidth = width;
+    fitWords();
+  }, { passive: true });
   document.fonts.addEventListener?.('loadingdone', fitWords);
   initPortraits();
   initSearch({ L, lenis, goTo });
